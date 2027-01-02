@@ -40,7 +40,7 @@ class HomePresenter extends BasePresenter
 			->setHtmlAttribute('placeholder', 'Type your e-mail')
 			->setOption('description', Html::el('span')->setHtml('Try to type <strong>cool@nette.org</strong> to see validation.'))
 			->setEmptyValue('@')
-			->addFilter(fn ($email) => Strings::lower($email))
+			->addFilter(fn (mixed $email): mixed => is_string($email) ? Strings::lower($email) : $email)
 			->addRule(Form::Required, 'E-mail is mandatory')
 			->addRule(Form::Email, 'Given e-mail is not e-mail');
 
